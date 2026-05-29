@@ -1,0 +1,169 @@
+<!-- One-pager pitch — Lançador Autônomo GenesIA -->
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400;12..96,600;12..96,800&family=Hanken+Grotesk:wght@400;500;600;700&display=swap');
+
+  :root{
+    --ink:#0b0f12;
+    --panel:#10161b;
+    --line:rgba(255,255,255,.08);
+    --fg:#eef3f1;
+    --muted:#9fb0ab;
+    --acc:#39e08a;        /* genesis green */
+    --acc2:#c6ff4d;       /* electric lime */
+    --warm:#ffb347;
+  }
+
+  *{box-sizing:border-box;margin:0;padding:0}
+
+  .pitch-wrap{
+    font-family:'Hanken Grotesk',sans-serif;
+    background:
+      radial-gradient(1200px 600px at 80% -10%, rgba(57,224,138,.16), transparent 60%),
+      radial-gradient(900px 500px at -10% 110%, rgba(198,255,77,.10), transparent 55%),
+      var(--ink);
+    color:var(--fg);
+    min-height:100%;
+    padding:48px 40px 40px;
+    position:relative;
+    overflow:hidden;
+  }
+  /* grain */
+  .pitch-wrap::after{
+    content:"";position:absolute;inset:0;pointer-events:none;opacity:.05;mix-blend-mode:overlay;
+    background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+  }
+  .sheet{max-width:920px;margin:0 auto;position:relative;z-index:1}
+
+  .reveal{opacity:0;transform:translateY(14px);animation:rise .7s cubic-bezier(.2,.7,.2,1) forwards}
+  @keyframes rise{to{opacity:1;transform:none}}
+
+  /* header */
+  .top{display:flex;align-items:center;justify-content:space-between;border-bottom:1px solid var(--line);padding-bottom:18px}
+  .brand{display:flex;align-items:center;gap:12px;font-family:'Bricolage Grotesque';font-weight:800;font-size:20px;letter-spacing:-.02em}
+  .dot{width:13px;height:13px;border-radius:50%;background:var(--acc);box-shadow:0 0 0 4px rgba(57,224,138,.18)}
+  .tag{font-size:12px;letter-spacing:.22em;text-transform:uppercase;color:var(--muted)}
+
+  /* hero */
+  .hero{margin-top:40px}
+  .eyebrow{display:inline-block;font-size:12.5px;letter-spacing:.2em;text-transform:uppercase;color:var(--acc2);border:1px solid rgba(198,255,77,.3);border-radius:999px;padding:6px 14px;margin-bottom:22px}
+  h1{font-family:'Bricolage Grotesque';font-weight:800;font-size:clamp(38px,6.2vw,68px);line-height:.98;letter-spacing:-.03em}
+  h1 .em{color:var(--acc)}
+  .lead{margin-top:22px;max-width:680px;font-size:18.5px;line-height:1.5;color:#d6e0dc}
+  .lead b{color:#fff;font-weight:700}
+
+  /* problem strip */
+  .strip{margin-top:34px;display:flex;gap:14px;flex-wrap:wrap}
+  .pill{font-size:13.5px;color:var(--muted);background:var(--panel);border:1px solid var(--line);border-radius:10px;padding:10px 14px}
+  .pill s{color:#6f7e79;text-decoration-color:rgba(255,120,120,.6)}
+
+  /* flow */
+  .flow-h{margin-top:46px;display:flex;align-items:baseline;gap:14px}
+  .flow-h h2{font-family:'Bricolage Grotesque';font-weight:700;font-size:22px;letter-spacing:-.01em}
+  .flow-h span{font-size:13px;color:var(--muted)}
+  .flow{margin-top:18px;display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+  .step{background:var(--panel);border:1px solid var(--line);border-radius:14px;padding:16px 14px;position:relative}
+  .step .n{font-family:'Bricolage Grotesque';font-weight:800;font-size:13px;color:var(--ink);background:var(--acc);width:24px;height:24px;border-radius:7px;display:flex;align-items:center;justify-content:center;margin-bottom:12px}
+  .step h3{font-size:14.5px;font-weight:700;margin-bottom:6px;letter-spacing:-.01em}
+  .step p{font-size:12.5px;line-height:1.45;color:var(--muted)}
+  .step::after{content:"→";position:absolute;right:-12px;top:50%;transform:translateY(-50%);color:var(--acc);font-size:15px;z-index:2}
+  .step:last-child::after{display:none}
+
+  .orchestr{margin-top:14px;display:flex;align-items:center;gap:12px;background:linear-gradient(90deg,rgba(57,224,138,.12),transparent);border:1px solid rgba(57,224,138,.25);border-radius:14px;padding:14px 18px}
+  .orchestr b{font-family:'Bricolage Grotesque';color:var(--acc);font-weight:800;font-size:15px}
+  .orchestr span{font-size:13.5px;color:#cdd9d4;line-height:1.4}
+
+  /* diff */
+  .diffs{margin-top:42px;display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+  .diff{border-top:2px solid var(--acc);padding-top:14px}
+  .diff h4{font-family:'Bricolage Grotesque';font-weight:700;font-size:16px;margin-bottom:7px;letter-spacing:-.01em}
+  .diff p{font-size:13px;line-height:1.5;color:var(--muted)}
+  .diff:nth-child(2){border-color:var(--acc2)}
+  .diff:nth-child(3){border-color:var(--warm)}
+
+  /* close */
+  .close{margin-top:46px;padding:26px 28px;border-radius:18px;background:var(--panel);border:1px solid var(--line);display:flex;align-items:center;justify-content:space-between;gap:24px;flex-wrap:wrap}
+  .close .q{font-family:'Bricolage Grotesque';font-weight:700;font-size:clamp(19px,2.6vw,26px);line-height:1.15;letter-spacing:-.02em;max-width:560px}
+  .close .q em{color:var(--acc);font-style:normal}
+  .cta{white-space:nowrap;font-family:'Bricolage Grotesque';font-weight:800;font-size:15px;color:var(--ink);background:var(--acc);padding:14px 22px;border-radius:12px}
+
+  footer{margin-top:30px;border-top:1px solid var(--line);padding-top:16px;display:flex;justify-content:space-between;flex-wrap:wrap;gap:8px;font-size:11.5px;color:#73817c;letter-spacing:.02em}
+
+  @media (max-width:720px){
+    .flow{grid-template-columns:repeat(2,1fr)}
+    .step::after{display:none}
+    .diffs{grid-template-columns:1fr}
+  }
+  @media print{
+    .pitch-wrap{background:var(--ink);-webkit-print-color-adjust:exact;print-color-adjust:exact}
+    .reveal{animation:none;opacity:1;transform:none}
+  }
+</style>
+
+<div class="pitch-wrap">
+  <div class="sheet">
+
+    <div class="top reveal" style="animation-delay:.05s">
+      <div class="brand"><span class="dot"></span>GenesIA</div>
+      <div class="tag">Lançador Autônomo · IA Agêntica</div>
+    </div>
+
+    <section class="hero">
+      <span class="eyebrow reveal" style="animation-delay:.12s">A próxima geração de lançamentos</span>
+      <h1 class="reveal" style="animation-delay:.2s">Um time de lançamento inteiro.<br><span class="em">Em uma só inteligência.</span></h1>
+      <p class="lead reveal" style="animation-delay:.32s">
+        O <b>Lançador Autônomo da GenesIA</b> é uma IA que executa o lançamento completo de um infoproduto —
+        do aquecimento à venda, da recuperação ao pós-venda — seguindo o método dos maiores lançadores do mercado.
+        Você define a meta. <b>Ela roda a campanha inteira, 24/7.</b>
+      </p>
+
+      <div class="strip reveal" style="animation-delay:.44s">
+        <span class="pill">Hoje, lançar exige <s>lançador</s> <s>copywriter</s> <s>gestor de tráfego</s> <s>social media</s> <s>SDR</s> <s>suporte</s></span>
+        <span class="pill">Custo alto · execução inconsistente · dependência de gente</span>
+      </div>
+    </section>
+
+    <div class="flow-h reveal" style="animation-delay:.5s">
+      <h2>Como funciona</h2>
+      <span>o método executado, fase a fase, automaticamente</span>
+    </div>
+
+    <div class="flow">
+      <div class="step reveal" style="animation-delay:.56s"><div class="n">1</div><h3>Capta</h3><p>Tráfego, página de captura e leads entrando para a lista.</p></div>
+      <div class="step reveal" style="animation-delay:.62s"><div class="n">2</div><h3>Aquece</h3><p>Conteúdos de pré-lançamento, e-mails e mensagens diárias que criam desejo.</p></div>
+      <div class="step reveal" style="animation-delay:.68s"><div class="n">3</div><h3>Vende</h3><p>Abertura de carrinho, atendimento em tempo real e gatilhos de escassez.</p></div>
+      <div class="step reveal" style="animation-delay:.74s"><div class="n">4</div><h3>Recupera</h3><p>Carrinho, Pix e boleto abandonados reabordados na hora certa.</p></div>
+      <div class="step reveal" style="animation-delay:.8s"><div class="n">5</div><h3>Entrega</h3><p>Onboarding, suporte e pós-venda que reduzem reembolso.</p></div>
+    </div>
+
+    <div class="orchestr reveal" style="animation-delay:.86s">
+      <b>O cérebro:</b>
+      <span>um orquestrador que sabe em que fase o lançamento está, o que está travando e qual ação disparar — coordenando todos os agentes como um lançador sênior faria, sem parar.</span>
+    </div>
+
+    <div class="diffs">
+      <div class="diff reveal" style="animation-delay:.92s">
+        <h4>Método embutido</h4>
+        <p>Não é "mais uma automação". É a estratégia comprovada de lançamento executada por IA.</p>
+      </div>
+      <div class="diff reveal" style="animation-delay:.98s">
+        <h4>Ponta a ponta</h4>
+        <p>Estratégia, copy, tráfego, atendimento, recuperação e pós-venda em um só sistema regido.</p>
+      </div>
+      <div class="diff reveal" style="animation-delay:1.04s">
+        <h4>Humano no comando</h4>
+        <p>Você aprova oferta, verba e textos sensíveis. A IA cuida do operacional, com conformidade.</p>
+      </div>
+    </div>
+
+    <div class="close reveal" style="animation-delay:1.12s">
+      <div class="q">E se o seu próximo lançamento <em>rodasse sozinho</em> — com a competência de uma equipe sênior e o custo de uma ferramenta?</div>
+      <div class="cta">Conheça a GenesIA</div>
+    </div>
+
+    <footer>
+      <span>GenesIA · Inteligência de Lançamento</span>
+      <span>CNPJ 54.169.434/0001-49 · Santo André — SP</span>
+    </footer>
+
+  </div>
+</div>
